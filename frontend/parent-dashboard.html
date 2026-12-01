@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CartoonWorld - Parent Dashboard</title>
+
+    <link rel="stylesheet" href="parent-dashboard.css">
+    <script src="parent-dashboard.js" defer></script>
+</head>
+
+<body>
+
+    <div class="parent-dashboard">
+
+        <aside class="sidebar">
+            <h2>CartoonWorld</h2>
+
+            <nav>
+                <a href="parent-dashboard.html">Dashboard</a>
+                <a href="child-dashboard.html">Child Dashboard</a>
+                <a href="index.html">Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>Parent Dashboard</h1>
+                    <p>Monitor your child's learning journey.</p>
+                </div>
+            </header>
+
+            <section id="studentVerification">
+                <h2>Verify Your Child</h2>
+
+                <p>Enter your child's Student ID to access their learning information.</p>
+
+               <form id="studentVerificationForm">
+    <input
+        type="number"
+        id="studentIdInput"
+        placeholder="Enter Student ID"
+        required
+    >
+
+    <input
+        type="text"
+        id="verificationCodeInput"
+        placeholder="Enter 6-digit verification code"
+        maxlength="6"
+        pattern="[0-9]{6}"
+        inputmode="numeric"
+        required
+    >
+
+    <button type="submit">Verify Student</button>
+</form>
+                <p id="verificationMessage"></p>
+            </section>
+
+            <section id="childInfo" style="display: none;">
+                <h2>Child Information</h2>
+
+                <div id="childDetails">
+                    <p>Loading child information...</p>
+                </div>
+            </section>
+
+            <section id="learningProgress">
+                <h2>Learning Progress</h2>
+
+                <div id="progressDetails">
+                    <p>Loading learning progress...</p>
+                </div>
+            </section>
+
+            <section id="examPerformance">
+                <h2>Exam Performance</h2>
+
+                <div id="examDetails">
+                    <p>Loading exam performance...</p>
+                </div>
+            </section>
+
+            <section id="recentActivity">
+                <h2>Recent Activity</h2>
+            </section>
+
+            <section id="loginHistory">
+                <h2>Login & Logout History</h2>
+            </section>
+
+            <section id="cartoonActivity">
+                <h2>Cartoon Watching History</h2>
+            </section>
+
+
+        </main>
+
+    </div>
+
+</body>
+</html>

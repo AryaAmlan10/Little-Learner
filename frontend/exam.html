@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CartoonWorld - AI Exam</title>
+
+    <link rel="stylesheet" href="exam.css">
+</head>
+
+<body>
+
+    <main class="exam-container">
+       
+
+        <h1>AI Practice Exam</h1>
+        <p>Test your knowledge with AI-generated questions!</p>
+
+        <section id="examSetup">
+
+            <label for="ageGroup">Select Age Group</label>
+            <select id="ageGroup">
+                <option value="">Choose age group</option>
+                <option value="1-4">1-4 Years</option>
+                <option value="5-8">5-8 Years</option>
+                <option value="9-12">9-12 Years</option>
+            </select>
+
+            <label for="subject">Select Subject</label>
+            <select id="subject">
+                <option value="">Choose subject</option>
+            </select>
+
+            <label for="difficulty">Select Difficulty</label>
+            <select id="difficulty">
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+
+            <button id="generateExamBtn">
+                Generate AI Exam
+            </button>
+            <button id="dashboardBackButton" type="button">
+    ← Back to Dashboard
+</button>
+
+        </section>
+
+        <section id="examSection" hidden>
+    <h2 id="examTitle"></h2>
+    <div id="questionContainer"></div>
+
+    <button id="submitExamBtn">
+        Submit Exam
+    </button>
+
+    <button id="backButton" type="button">
+        ← Back to Exam page 
+    </button>
+</section>
+
+<section id="resultSection" hidden>
+    <h2>Exam Results</h2>
+    <div id="resultContainer"></div>
+
+    <button id="resultBackButton" type="button">
+        ← Back to Exam Folder 
+    </button>
+</section>
+
+
+        <p id="examMessage"></p>
+
+    </main>
+
+    <script src="exam.js" defer></script>
+
+</body>
+</html>

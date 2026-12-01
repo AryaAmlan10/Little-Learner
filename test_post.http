@@ -1,0 +1,10 @@
+POST http://127.0.0.1:5000/api/learning/lesson-complete
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "ageGroup": "5-8",
+  "subjectName": "Mathematics",
+  "lessonName": "Addition",
+  "totalLessons": 10
+}

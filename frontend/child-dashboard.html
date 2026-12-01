@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CartoonWorld - Child Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+
+        <h1>🎬 CartoonWorld</h1>
+
+        <nav>
+        <a href="#home">Home</a>
+        <a href="cartoons.html">Cartoons</a>
+        <a href="learning.html">Learning</a>
+        <a href="exam.html">Exams</a>
+        <a href="parent-dashboard.html">Parent Dashboard</a>
+
+    <button id="logoutButton" type="button">
+        Logout
+    </button>
+</nav>
+
+    </header>
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard-container" id="home">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <h2 id="welcomeTitle">
+                Welcome to CartoonWorld! 🌈
+            </h2>
+
+            <p>
+                Explore cartoons, learn new things and have fun!
+            </p>
+
+        </section>
+        <!-- PARENT VERIFICATION SECTION -->
+<section class="parent-verification-section">
+
+    <h2>👨‍👩‍👧 Parent Verification</h2>
+
+    <p>
+        Generate a temporary verification code to securely connect
+        your account with your parent or guardian.
+    </p>
+
+    <button type="button" id="generateVerificationCodeButton">
+        Generate Verification Code
+    </button>
+
+    <div id="verificationCodeDisplay" style="display: none;">
+
+        <h3>Your Verification Code</h3>
+
+        <h2 id="verificationCode"></h2>
+
+        <p id="verificationExpiry">
+            This code expires in 10 minutes.
+        </p>
+
+        <p>
+            Share this code with your parent or guardian.
+        </p>
+
+    </div>
+
+    <p id="verificationMessage"></p>
+
+</section>
+
+        <!-- STUDENT PROGRESS DASHBOARD -->
+        <section class="progress-section" id="studentProgress">
+
+            <div class="progress-heading">
+                <h2>📊 My Learning Progress</h2>
+
+                <p>
+                    Track your learning journey and celebrate your achievements!
+                </p>
+            </div>
+
+            <!-- SUMMARY CARDS -->
+            <div class="progress-summary">
+
+                <div class="progress-card">
+                    <div class="progress-icon">🏆</div>
+                    <h3>Overall Progress</h3>
+                    <p id="overallProgress">Loading...</p>
+                </div>
+
+                <div class="progress-card">
+                    <div class="progress-icon">📚</div>
+                    <h3>Completed Lessons</h3>
+                    <p id="completedLessons">Loading...</p>
+                </div>
+
+                <div class="progress-card">
+                    <div class="progress-icon">📖</div>
+                    <h3>Total Lessons</h3>
+                    <p id="totalLessons">Loading...</p>
+                </div>
+
+            </div>
+
+            <!-- SUBJECT-WISE PROGRESS -->
+            <div class="subject-progress-section">
+
+                <h3>📘 Subject-wise Progress</h3>
+
+                <div id="subjectProgressContainer">
+
+                    <p>Loading your subject progress...</p>
+
+                </div>
+
+            </div>
+
+            <!-- PROGRESS MESSAGE -->
+            <p id="progressMessage" class="progress-message"></p>
+
+        </section>
+
+        <!-- DASHBOARD CARDS -->
+        <section class="dashboard-cards">
+
+            <!-- EXPLORE CARTOONS -->
+            <div class="dashboard-card" id="cartoons">
+
+                <div class="card-icon">🎥</div>
+
+                <h3>Explore Cartoons</h3>
+
+                <p>
+                    Discover your favourite cartoon shows.
+                </p>
+
+                <button type="button"
+                    onclick="window.location.href='cartoons.html'">
+                    Explore Now
+                </button>
+
+            </div>
+
+            <!-- LEARNING ZONE -->
+            <div class="dashboard-card" id="learning">
+
+                <div class="card-icon">📚</div>
+
+                <h3>Learning Zone</h3>
+
+                <p>
+                    Learn interesting things through fun activities.
+                </p>
+
+                <button type="button"
+                    onclick="window.location.href='learning.html'">
+                    Start Learning
+                </button>
+
+            </div>
+
+            <!-- FAVOURITES -->
+            <div class="dashboard-card">
+
+                <div class="card-icon">⭐</div>
+
+                <h3>My Favourites</h3>
+
+                <p>
+                    Find the cartoons you love the most.
+                </p>
+
+                <button type="button"
+                    onclick="window.location.href='favorites.html'">
+                    View Favourites
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- RECOMMENDED CARTOONS -->
+        <section class="recommendations-section">
+
+            <div class="recommendations-heading">
+
+                <h2>⭐ Recommended for You</h2>
+
+                <p>
+                    Cartoons selected based on your favourite shows!
+                </p>
+
+            </div>
+
+            <!-- Recommendations loaded using JavaScript -->
+            <div id="recommendationsContainer"
+                class="recommendations-container">
+
+                <p>Loading recommendations...</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script src="dashboard.js"></script>
+
+</body>
+
+</html>
+```

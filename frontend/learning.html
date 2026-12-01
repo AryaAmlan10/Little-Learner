@@ -1,0 +1,785 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CartoonWorld - Learning Zone</title>
+
+    <link rel="stylesheet" href="learning.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="learning-header">
+        <h1>🎓 CartoonWorld</h1>
+
+        <nav>
+            <a href="child-dashboard.html">Dashboard</a>
+            <a href="cartoons.html">Cartoons</a>
+            <a href="learning.html" class="active">Learning Zone</a>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="learning-container">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+            <h2>🌈 Welcome to the Learning Zone!</h2>
+            <p>
+                Learn new things, play fun games, and explore
+                the world of knowledge!
+            </p>
+        </section>
+
+        <!-- AGE SELECTION -->
+        <section class="age-section">
+            <h2>🎯 What is your age?</h2>
+            <p>
+                Choose your age group to discover activities made for you.
+            </p>
+
+            <div class="age-cards">
+
+                <div class="age-card age-one">
+                    <div class="age-icon">🧸</div>
+                    <h3>Little Learners</h3>
+                    <p>Ages 1–4</p>
+                    <button type="button" onclick="selectAge('1-4')">
+                        Explore
+                    </button>
+                </div>
+
+                <div class="age-card age-two">
+                    <div class="age-icon">🎨</div>
+                    <h3>Junior Learners</h3>
+                    <p>Ages 5–8</p>
+                    <button type="button" onclick="selectAge('5-8')">
+                        Explore
+                    </button>
+                </div>
+
+                <div class="age-card age-three">
+                    <div class="age-icon">🚀</div>
+                    <h3>Smart Learners</h3>
+                    <p>Ages 9–12</p>
+                    <button type="button" onclick="selectAge('9-12')">
+                        Explore
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ACTIVITIES SECTION -->
+        <section class="activities-section" id="activitiesSection" hidden>
+
+            <h2 id="activityHeading">Your Learning Activities</h2>
+
+            <p id="activityDescription">
+                Choose a subject and start learning!
+            </p>
+
+            <div class="subject-cards" id="subjectCards"></div>
+
+            <button
+                type="button"
+                class="back-button"
+                onclick="backToAgeSelection()">
+                ← Choose Another Age Group
+            </button>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- AGE 1-4: ABC LEARNING -->
+        <!-- ================================= -->
+
+        <section class="lesson-section" id="lessonSection" hidden>
+
+            <h2>🔤 Let's Learn the Alphabet!</h2>
+            <p>Learn letters with fun examples.</p>
+
+            <div class="alphabet-card">
+
+                <div class="alphabet-letter" id="alphabetLetter">A</div>
+
+                <h3 id="alphabetWord">Apple</h3>
+
+                <div class="alphabet-picture" id="alphabetPicture">🍎</div>
+
+                <p id="alphabetDescription">A is for Apple!</p>
+
+                <div class="alphabet-buttons">
+                    <button type="button" id="previousLetter">← Previous</button>
+                    <button type="button" id="nextLetter">Next →</button>
+                </div>
+
+            </div>
+
+            <button type="button" class="back-button" id="backToSubjects">
+                ← Back to Subjects
+            </button>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- AGE 1-4: NUMBERS -->
+        <!-- ================================= -->
+
+        <section class="lesson-section" id="numbersSection" hidden>
+
+            <h2>🔢 Let's Learn Numbers!</h2>
+            <p>Learn to count from 1 to 20.</p>
+
+            <div class="alphabet-card">
+
+                <div class="alphabet-letter" id="numberValue">1</div>
+
+                <h3 id="numberWord">One</h3>
+
+                <div class="alphabet-picture" id="numberPicture">🍎</div>
+
+                <p id="numberDescription">One Apple!</p>
+
+                <div class="alphabet-buttons">
+                    <button type="button" id="previousNumber">← Previous</button>
+                    <button type="button" id="nextNumber">Next →</button>
+                </div>
+
+            </div>
+
+            <button type="button" class="back-button" id="backFromNumbers">
+                ← Back to Subjects
+            </button>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- AGE 1-4: COLOURS AND SHAPES -->
+        <!-- ================================= -->
+
+        <section class="lesson-section" id="coloursSection" hidden>
+
+            <h2>🎨 Let's Learn Colours and Shapes!</h2>
+            <p>Discover beautiful colours and interesting shapes.</p>
+
+            <div class="alphabet-card">
+
+                <div class="alphabet-letter" id="colourShapeName">Red</div>
+
+                <h3 id="colourShapeType">Colour</h3>
+
+                <div class="alphabet-picture" id="colourShapePicture">🔴</div>
+
+                <p id="colourShapeDescription">
+                    Red is a beautiful colour!
+                </p>
+
+                <div class="alphabet-buttons">
+                    <button type="button" id="previousColourShape">← Previous</button>
+                    <button type="button" id="nextColourShape">Next →</button>
+                </div>
+
+            </div>
+
+            <button type="button" class="back-button" id="backFromColours">
+                ← Back to Subjects
+            </button>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- AGE 1-4: ANIMALS -->
+        <!-- ================================= -->
+
+        <section class="lesson-section" id="animalsSection" hidden>
+
+            <h2>🐶 Let's Learn About Animals!</h2>
+            <p>Meet different animals and learn the sounds they make.</p>
+
+            <div class="alphabet-card">
+
+                <div class="alphabet-letter" id="animalName">Dog</div>
+
+                <h3 id="animalCategory">Domestic Animal</h3>
+
+                <div class="alphabet-picture" id="animalPicture">🐶</div>
+
+                <p id="animalSound">Sound: Woof Woof!</p>
+
+                <p id="animalDescription">
+                    A dog is a friendly animal.
+                </p>
+
+                <div class="alphabet-buttons">
+                    <button type="button" id="previousAnimal">← Previous</button>
+                    <button type="button" id="nextAnimal">Next →</button>
+                </div>
+
+            </div>
+
+            <button type="button" class="back-button" id="backFromAnimals">
+                ← Back to Subjects
+            </button>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- AGE 1-4: FRUITS AND VEGETABLES -->
+        <!-- ================================= -->
+
+        <section class="lesson-section" id="fruitsSection" hidden>
+
+            <h2>🍎 Let's Learn Fruits and Vegetables!</h2>
+            <p>Discover different fruits and vegetables and learn about them.</p>
+
+            <div class="alphabet-card">
+
+                <div class="alphabet-letter" id="fruitVegetableName">Apple</div>
+
+                <h3 id="fruitVegetableType">Fruit</h3>
+
+                <div class="alphabet-picture" id="fruitVegetablePicture">🍎</div>
+
+                <p id="fruitVegetableDescription">
+                    An apple is a sweet and crunchy fruit.
+                </p>
+
+                <div class="alphabet-buttons">
+                    <button type="button" id="previousFruitVegetable">
+                        ← Previous
+                    </button>
+
+                    <button type="button" id="nextFruitVegetable">
+                        Next →
+                    </button>
+                </div>
+
+            </div>
+
+            <button type="button" class="back-button" id="backFromFruits">
+                ← Back to Subjects
+            </button>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- AGE 1-4: RHYMES AND SOUNDS -->
+        <!-- ================================= -->
+
+        <section class="lesson-section" id="rhymesSection" hidden>
+
+            <h2>🎵 Let's Explore Rhymes and Sounds!</h2>
+            <p>Discover fun sounds, musical instruments and simple rhymes.</p>
+
+            <div class="alphabet-card">
+
+                <div class="alphabet-letter" id="rhymeName">Dog Sound</div>
+
+                <h3 id="rhymeCategory">Animal Sound</h3>
+
+                <div class="alphabet-picture" id="rhymePicture">🐶</div>
+
+                <p id="rhymeSound">Woof! Woof!</p>
+
+                <p id="rhymeDescription">A dog says woof woof!</p>
+
+                <div class="alphabet-buttons">
+                    <button type="button" id="previousRhyme">← Previous</button>
+                    <button type="button" id="nextRhyme">Next →</button>
+                </div>
+
+            </div>
+
+            <button type="button" class="back-button" id="backFromRhymes">
+                ← Back to Subjects
+            </button>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- AGE 5-8: ENGLISH -->
+        <!-- ================================= -->
+
+        <section class="lesson-section" id="englishSection" hidden>
+
+            <h2>📚 Let's Learn English!</h2>
+
+            <p>
+                Learn new English words, understand their meanings,
+                and make simple sentences.
+            </p>
+
+            <div class="alphabet-card">
+
+                <div class="alphabet-letter" id="englishWord">Happy</div>
+
+                <h3 id="englishCategory">Vocabulary Word</h3>
+
+                <div class="alphabet-picture" id="englishPicture">😊</div>
+
+                <p id="englishPronunciation">Pronunciation: Hap-py</p>
+
+                <p id="englishMeaning">Meaning: Feeling joyful or pleased.</p>
+
+                <p id="englishExample">Example: I am happy today.</p>
+
+                <div class="alphabet-buttons">
+                    <button type="button" id="previousEnglish">← Previous</button>
+                    <button type="button" id="nextEnglish">Next →</button>
+                </div>
+
+            </div>
+
+            <button type="button" class="back-button" id="backFromEnglish">
+                ← Back to Subjects
+            </button>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- AGE 5-8: MATHEMATICS -->
+        <!-- ================================= -->
+
+        <section class="lesson-section" id="mathematicsSection" hidden>
+
+            <h2>🔢 Let's Learn Mathematics!</h2>
+
+            <p>
+                Solve fun addition and subtraction questions.
+                Choose the correct answer and earn points!
+            </p>
+
+            <div class="math-card">
+
+                <h3 id="mathTopic">Addition Challenge</h3>
+
+                <div class="math-question" id="mathQuestion">
+                    5 + 3 = ?
+                </div>
+
+                <div class="math-options" id="mathOptions">
+
+                    <button type="button" data-answer="6">6</button>
+                    <button type="button" data-answer="8">8</button>
+                    <button type="button" data-answer="9">9</button>
+                    <button type="button" data-answer="10">10</button>
+
+                </div>
+
+                <p class="math-feedback" id="mathFeedback" aria-live="polite"></p>
+
+                <p class="math-score" id="mathScore">⭐ Score: 0</p>
+
+                <div class="math-buttons">
+                    <button type="button" id="nextMathQuestion">
+                        Next Question →
+                    </button>
+                </div>
+
+            </div>
+
+            <button type="button" class="back-button" id="backFromMath">
+                ← Back to Subjects
+            </button>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- AGE 5-8: SCIENCE -->
+        <!-- ================================= -->
+
+        <section class="lesson-section" id="scienceSection" hidden>
+
+            <h2>🔬 Let's Explore Science and Nature!</h2>
+
+            <p>
+                Discover amazing facts about plants, animals,
+                our body and nature!
+            </p>
+
+            <div class="alphabet-card science-card">
+
+                <div class="alphabet-letter" id="scienceName">Plants</div>
+
+                <h3 id="scienceCategory">Nature</h3>
+
+                <div class="alphabet-picture" id="sciencePicture">🌱</div>
+
+                <p id="scienceDescription">
+                    Plants need sunlight, water and air to grow.
+                </p>
+
+                <div class="alphabet-buttons">
+                    <button type="button" id="previousScience">← Previous</button>
+                    <button type="button" id="nextScience">Next →</button>
+                </div>
+
+            </div>
+
+            <button type="button" class="back-button" id="backFromScience">
+                ← Back to Subjects
+            </button>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- AGE 5-8: GENERAL KNOWLEDGE -->
+        <!-- ================================= -->
+
+        <section class="lesson-section" id="generalKnowledgeSection" hidden>
+
+            <h2>🌍 General Knowledge</h2>
+
+            <p>Explore interesting facts about our world!</p>
+
+            <div class="math-card">
+
+                <h3 id="gkTopic">Knowledge Challenge</h3>
+
+                <div class="math-question" id="gkQuestion"></div>
+
+                <div class="math-options" id="gkOptions"></div>
+
+                <p class="math-feedback" id="gkFeedback" aria-live="polite"></p>
+
+                <p class="math-score" id="gkScore">⭐ Score: 0</p>
+
+                <div class="math-buttons">
+                    <button type="button" id="nextGKQuestion" disabled>
+                        Next Question →
+                    </button>
+                </div>
+
+            </div>
+
+            <button type="button" class="back-button" id="backFromGeneralKnowledge">
+                ← Back to Subjects
+            </button>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- AGE 5-8: PUZZLES -->
+        <!-- ================================= -->
+
+        <section class="lesson-section" id="puzzlesSection" hidden>
+
+            <h2>🧩 Let's Play Fun Puzzles!</h2>
+
+            <p>
+                Think carefully, solve interesting riddles,
+                and test your brain!
+            </p>
+
+            <div class="math-card puzzle-card">
+
+                <h3 id="puzzleCategory">Guess the Object</h3>
+
+                <div class="math-question" id="puzzleQuestion">
+                    I have four legs, but I cannot walk. What am I?
+                </div>
+
+                <div class="math-options" id="puzzleOptions">
+                    <button type="button" data-answer="Table">Table</button>
+                    <button type="button" data-answer="Dog">Dog</button>
+                    <button type="button" data-answer="Cat">Cat</button>
+                    <button type="button" data-answer="Bird">Bird</button>
+                </div>
+
+                <p class="math-feedback" id="puzzleFeedback" aria-live="polite"></p>
+
+                <p class="math-score" id="puzzleScore">⭐ Score: 0</p>
+
+                <div class="math-buttons">
+                    <button type="button" id="nextPuzzle">
+                        Next Puzzle →
+                    </button>
+                </div>
+
+            </div>
+
+            <button type="button" class="back-button" id="backFromPuzzles">
+                ← Back to Subjects
+            </button>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- AGE 9-12: ENGLISH GRAMMAR -->
+        <!-- ================================= -->
+
+        <section class="lesson-section" id="englishGrammarSection" hidden>
+
+            <h2>📖 English Grammar Challenge</h2>
+
+            <p>
+                Learn grammar rules and test your English skills
+                with these fun questions!
+            </p>
+
+            <div class="math-card">
+
+                <h3 id="grammarTopic">Nouns</h3>
+
+                <div class="math-question" id="grammarQuestion">
+                    Which of these words is a noun?
+                </div>
+
+                <div class="math-options" id="grammarOptions">
+                    <button type="button">Quickly</button>
+                    <button type="button">School</button>
+                    <button type="button">Beautiful</button>
+                    <button type="button">Run</button>
+                </div>
+
+                <p class="math-feedback" id="grammarFeedback" aria-live="polite"></p>
+
+                <p class="math-score" id="grammarScore">⭐ Score: 0</p>
+
+                <div class="math-buttons">
+                    <button type="button" id="nextGrammarQuestion" disabled>
+                        Next Question →
+                    </button>
+                </div>
+
+            </div>
+
+            <button type="button" class="back-button" id="backFromGrammar">
+                ← Back to Subjects
+            </button>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- AGE 9-12: ADVANCED MATHEMATICS -->
+        <!-- ================================= -->
+
+        <section class="lesson-section" id="advancedMathematicsSection" hidden>
+
+            <h2>🧮 Mathematics Challenge</h2>
+
+            <p>
+                Improve your mathematical skills with interesting
+                questions on multiplication, division, fractions,
+                percentages and more!
+            </p>
+
+            <div class="math-card">
+
+                <h3 id="advancedMathTopic">Multiplication Challenge</h3>
+
+                <div class="math-question" id="advancedMathQuestion">
+                    What is 12 × 5?
+                </div>
+
+                <div class="math-options" id="advancedMathOptions">
+                    <button type="button">50</button>
+                    <button type="button">55</button>
+                    <button type="button">60</button>
+                    <button type="button">65</button>
+                </div>
+
+                <p class="math-feedback" id="advancedMathFeedback" aria-live="polite"></p>
+
+                <p class="math-score" id="advancedMathScore">⭐ Score: 0</p>
+
+                <div class="math-buttons">
+                    <button type="button" id="nextAdvancedMathQuestion" disabled>
+                        Next Question →
+                    </button>
+                </div>
+
+            </div>
+
+            <button type="button" class="back-button" id="backFromAdvancedMath">
+                ← Back to Subjects
+            </button>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- AGE 9-12: ADVANCED SCIENCE -->
+        <!-- ================================= -->
+
+        <section class="lesson-section" id="advancedScienceSection" hidden>
+
+            <h2>🔬 Advanced Science</h2>
+
+            <p>Explore science, technology and the natural world!</p>
+
+            <div class="math-card">
+
+                <h3 id="advancedScienceTopic">Science Challenge</h3>
+
+                <div class="math-question" id="advancedScienceQuestion"></div>
+
+                <div class="math-options" id="advancedScienceOptions"></div>
+
+                <p class="math-feedback" id="advancedScienceFeedback" aria-live="polite"></p>
+
+                <p class="math-score" id="advancedScienceScore">⭐ Score: 0</p>
+
+                <div class="math-buttons">
+                    <button type="button" id="nextAdvancedScienceQuestion" disabled>
+                        Next Question →
+                    </button>
+                </div>
+
+            </div>
+
+            <button type="button" class="back-button" id="backFromAdvancedScience">
+                ← Back to Subjects
+            </button>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- AGE 9-12: GEOGRAPHY AND HISTORY -->
+        <!-- ================================= -->
+
+        <section class="lesson-section" id="geographyHistorySection" hidden>
+
+            <h2>🌎 Geography and History</h2>
+
+            <p>Discover countries, places, historical events and more!</p>
+
+            <div class="math-card">
+
+                <h3 id="geographyHistoryTopic">Explore the World</h3>
+
+                <div class="math-question" id="geographyHistoryQuestion"></div>
+
+                <div class="math-options" id="geographyHistoryOptions"></div>
+
+                <p class="math-feedback" id="geographyHistoryFeedback" aria-live="polite"></p>
+
+                <p class="math-score" id="geographyHistoryScore">⭐ Score: 0</p>
+
+                <div class="math-buttons">
+                    <button type="button" id="nextGeographyHistoryQuestion" disabled>
+                        Next Question →
+                    </button>
+                </div>
+
+            </div>
+
+            <button type="button" class="back-button" id="backFromGeographyHistory">
+                ← Back to Subjects
+            </button>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- AGE 9-12: ADVANCED GENERAL KNOWLEDGE -->
+        <!-- ================================= -->
+
+        <section class="lesson-section" id="advancedGeneralKnowledgeSection" hidden>
+
+            <h2>🧠 Advanced General Knowledge</h2>
+
+            <p>Challenge yourself with interesting knowledge questions!</p>
+
+            <div class="math-card">
+
+                <h3 id="advancedGKTopic">Knowledge Challenge</h3>
+
+                <div class="math-question" id="advancedGKQuestion"></div>
+
+                <div class="math-options" id="advancedGKOptions"></div>
+
+                <p class="math-feedback" id="advancedGKFeedback" aria-live="polite"></p>
+
+                <p class="math-score" id="advancedGKScore">⭐ Score: 0</p>
+
+                <div class="math-buttons">
+                    <button type="button" id="nextAdvancedGKQuestion" disabled>
+                        Next Question →
+                    </button>
+                </div>
+
+            </div>
+
+            <button type="button" class="back-button" id="backFromAdvancedGK">
+                ← Back to Subjects
+            </button>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- AGE 9-12: LOGICAL REASONING -->
+        <!-- ================================= -->
+
+        <section class="lesson-section" id="logicalReasoningSection" hidden>
+
+            <h2>🧩 Logical Reasoning</h2>
+
+            <p>Improve your thinking skills with fun reasoning challenges!</p>
+
+            <div class="math-card">
+
+                <h3 id="logicalReasoningTopic">Brain Challenge</h3>
+
+                <div class="math-question" id="logicalReasoningQuestion"></div>
+
+                <div class="math-options" id="logicalReasoningOptions"></div>
+
+                <p class="math-feedback" id="logicalReasoningFeedback" aria-live="polite"></p>
+
+                <p class="math-score" id="logicalReasoningScore">⭐ Score: 0</p>
+
+                <div class="math-buttons">
+                    <button type="button" id="nextLogicalReasoningQuestion" disabled>
+                        Next Question →
+                    </button>
+                </div>
+
+            </div>
+
+            <button type="button" class="back-button" id="backFromLogicalReasoning">
+                ← Back to Subjects
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="learning-footer">
+
+        <p>🌟 Learn Something New Every Day! 🌟</p>
+
+        <p>© 2026 CartoonWorld</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="learning.js"></script>
+
+</body>
+
+</html>

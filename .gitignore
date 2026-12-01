@@ -1,0 +1,21 @@
+# Environment variables and secrets
+.env
+.env.*
+backend/.env
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Nested cloned repository
+Little-Learner/
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
